@@ -35,3 +35,11 @@ npm run assets     # rebuild the duotone hero images from scripts/hand-original.
 - LinkedIn is intentionally left off until the exact URL is confirmed.
 - The contact form has no backend. It validates, then opens the visitor's email app with the message filled in.
 - Apps: Parcel (parcelroom.cc) and PMS Check (waitlist) are real cards with copy taken from their own sites. B4H links to a 49-screen design PDF on Google Drive (check its sharing is set to anyone with the link). booknlive, EazyLend and Client Portal link to screen-recording videos on Google Drive (same sharing check). No app screenshots are on the page yet.
+
+
+## SEO and social previews
+
+- `public/og.png` (1200×630) is the share thumbnail, rendered from `scripts/og.html` with headless Chromium. `public/apple-touch-icon.png` comes from `scripts/icon.html`; `public/favicon.svg` is the tab icon.
+- `index.html` carries the title, description, Open Graph and Twitter card tags. `vite.config.js` adds what needs the live domain: canonical, `og:url`, absolute `og:image`, JSON-LD (`Person`), `robots.txt` and `sitemap.xml`.
+- Build with the real domain: `SITE_URL=https://your-domain npm run build` (or copy `.env.example` to `.env`). Without it the build warns and skips the absolute-URL parts, and share previews will not work.
+- After deploy, check the preview with the Facebook Sharing Debugger and LinkedIn Post Inspector, and submit `sitemap.xml` in Google Search Console.
