@@ -41,5 +41,6 @@ npm run assets     # rebuild the duotone hero images from scripts/hand-original.
 
 - `public/og.png` (1200×630) is the share thumbnail, rendered from `scripts/og.html` with headless Chromium. `public/apple-touch-icon.png` comes from `scripts/icon.html`; `public/favicon.svg` is the tab icon.
 - `index.html` carries the title, description, Open Graph and Twitter card tags. `vite.config.js` adds what needs the live domain: canonical, `og:url`, absolute `og:image`, JSON-LD (`Person`), `robots.txt` and `sitemap.xml`.
+- Analytics: PostHog, off unless `VITE_POSTHOG_KEY` is set. Add `VITE_POSTHOG_KEY` (and `VITE_POSTHOG_HOST` for an EU project) in Netlify under Site configuration, Environment variables, then redeploy. Events carry `site: kowdstudio`. Visitors who send Do Not Track or Global Privacy Control are not counted.
 - `netlify.toml` sets `SITE_URL=https://kowdstudio.netlify.app` for Netlify builds. For another domain, change it there. Locally: `SITE_URL=https://your-domain npm run build` (or copy `.env.example` to `.env`). Without it the build warns and skips the absolute-URL parts, and share previews will not work.
 - After deploy, check the preview with the Facebook Sharing Debugger and LinkedIn Post Inspector, and submit `sitemap.xml` in Google Search Console.
