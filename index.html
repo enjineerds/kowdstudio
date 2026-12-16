@@ -27,9 +27,36 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" as="image" href="/img/hand-duo-1400.webp" type="image/webp" />
+  <!-- Preloader switch. Off under reduced motion; a timeout removes it if the bundle never starts. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* Once per browser session: refreshes and return visits go straight to the page */
+      try { if (sessionStorage.getItem('ks-intro')) return; } catch (e) { /* storage blocked: show it */ }
+      d.classList.add('has-loader');
+      setTimeout(function () { d.classList.remove('has-loader'); }, 9000);
+    })();
+  </script>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-label="Loading KowdStudio">
+    <div class="loader__slats" aria-hidden="true">
+      <div class="loader__slat"><i class="loader__string"><b class="loader__pin">1</b></i></div>
+      <div class="loader__slat"><i class="loader__string"><b class="loader__pin">2</b></i></div>
+      <div class="loader__slat"><i class="loader__string"><b class="loader__pin">3</b></i></div>
+      <div class="loader__slat"><i class="loader__string"><b class="loader__pin">4</b></i></div>
+      <div class="loader__slat"><i class="loader__string"><b class="loader__pin">5</b></i></div>
+    </div>
+    <div class="loader__ui" aria-hidden="true">
+      <p class="loader__tag mono">KowdStudio</p>
+      <p class="loader__tag loader__tag--r mono">Tying five strings</p>
+      <p class="loader__count" id="loaderCount"><span class="loader__zero">00</span>0</p>
+    </div>
+    <button class="loader__skip mono" id="loaderSkip" type="button">Skip intro</button>
+  </div>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top" id="top" data-theme="cobalt">
@@ -52,6 +79,15 @@
       <p class="hero__eyebrow mono">Hybrid apps. No loose strings.</p>
       <h1 class="hero__word" id="wordmark" data-split="chars" aria-label="KowdStudio">KOWDSTUDIO</h1>
 
+      <div class="hero__lead" id="lead">
+        <p class="hero__offer">I build <span class="y">iOS and Android apps</span>, and the websites and backends behind them.</p>
+        <p class="hero__sub">Hand-built, test-first, shipped to both stores.</p>
+        <div class="row">
+          <a class="btn btn--primary" href="#contact">Tell me about your app</a>
+          <a class="btn btn--ghost" href="#craft">See how I work</a>
+        </div>
+      </div>
+
       <div class="hero__photo" id="heroPhoto">
         <div class="par" id="par">
           <img
@@ -67,14 +103,6 @@
             <li class="pin" style="--x:36.9%;--y:74.3%" data-n="4"><button type="button" aria-label="String 4, backend">4<span class="pin__tip">Backend</span></button></li>
             <li class="pin" style="--x:47.9%;--y:76.5%" data-n="5"><button type="button" aria-label="String 5, push notifications">5<span class="pin__tip">Push notifications</span></button></li>
           </ul>
-        </div>
-      </div>
-
-      <div class="hero__lead" id="lead">
-        <p>I build iOS and Android apps, and the websites and backends behind them. Hand-built, test-first, shipped to both stores.</p>
-        <div class="row">
-          <a class="btn btn--primary" href="#contact">Tell me about your app</a>
-          <a class="btn btn--ghost" href="#craft">See how I work</a>
         </div>
       </div>
 
@@ -130,7 +158,7 @@
           <li>Helped build an app that won 2 Mob-Ex Awards, 2019</li>
         </ul>
         <p class="note" data-fade>Quotes come from my public Upwork reviews, shown without client names.</p>
-        <div data-fade><a class="btn btn--primary" href="#start">See how we can start</a></div>
+        <div class="proof__cta" data-fade><a class="btn btn--primary" href="#start">See how we can start</a></div>
       </div>
       <div class="proof__cards">
         <figure class="q q--a" data-fade><blockquote><p>"Benjo is incredible. We were impressed with his skills and definitely plan to work with him again. The biggest surprise for me was his attention to detail with UI."</p></blockquote><figcaption class="mono">Client · Ionic app redesign, Android and iOS</figcaption></figure>
@@ -147,95 +175,132 @@
         <p class="lede" data-fade>Parcel is live and I run it myself. PMS Check is taking waitlist sign-ups. The rest are designs and demo videos you can open.</p>
       </div>
       <ul class="slots">
-        <li class="slot" data-fade style="--tilt:-0.8deg">
-          <div class="live__head">
-            <span class="slot__n mono">App 01</span>
-            <span class="live__badge mono"><i aria-hidden="true"></i>Live</span>
+        <li class="slot slot--lead" data-fade style="--tilt:-0.8deg">
+          <div class="lead__text">
+            <div class="live__head">
+              <span class="slot__n mono">App 01</span>
+              <span class="live__badge mono"><i aria-hidden="true"></i>Live</span>
+            </div>
+            <h3 class="live__name">Parcel</h3>
+            <p class="live__tag">Every parcel to the right Unit. One trip down to collect.</p>
+            <p class="live__body">Software that runs a condominium's Parcel Room, from the courier's handover to the window. Built and run by me, in Filipino and English.</p>
+            <div class="live__cta"><a class="btn btn--primary" href="https://parcelroom.cc/" target="_blank" rel="noopener noreferrer">Visit parcelroom.cc<span class="sr"> (opens in a new tab)</span></a></div>
           </div>
-          <h3 class="live__name">Parcel</h3>
-          <p class="live__tag">Every parcel to the right Unit. One trip down to collect.</p>
-          <p class="live__body">Software that runs a condominium's Parcel Room, from the courier's handover to the window. Built and run by me, in Filipino and English.</p>
           <ol class="live__steps">
             <li><b>Riders list the batch.</b> A QR on the door opens a page in the browser. No install, no account.</li>
             <li><b>Attendants scan each label.</b> Intake works with no signal and syncs later.</li>
             <li><b>Residents see what is Ready.</b> One tap joins the queue and collects every Ready parcel.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://parcelroom.cc/" target="_blank" rel="noopener noreferrer">Visit parcelroom.cc<span class="sr"> (opens in a new tab)</span></a></div>
         </li>
-        <li class="slot" data-fade style="--tilt:0.8deg">
+        <li class="slot slot--row" data-fade>
           <div class="live__head">
             <span class="slot__n mono">App 02</span>
             <span class="live__badge live__badge--wait mono"><i aria-hidden="true"></i>Waitlist open</span>
           </div>
-          <h3 class="live__name">PMS Check</h3>
-          <p class="live__tag">Say no to the PMS items that aren't in your manual.</p>
-          <p class="live__body">A quote checker for new car owners in the Philippines. Photograph your casa's quote and every line comes back as Say yes, Ask first or Say no, checked against your car's manufacturer schedule.</p>
-          <ol class="live__steps">
+          <div class="row__main">
+            <h3 class="live__name">PMS Check</h3>
+            <p class="live__tag">Say no to the PMS items that aren't in your manual.</p>
+          </div>
+          <div class="live__cta"><a class="btn btn--ghost" href="https://pms-check.kowdstudio.workers.dev/" target="_blank" rel="noopener noreferrer">Join the waitlist<span class="sr"> (opens in a new tab)</span></a></div>
+          <details class="more">
+            <summary><span>How it works</span></summary>
+            <div class="more__body">
+              <p class="live__body">A quote checker for new car owners in the Philippines. Photograph your casa's quote and every line comes back as Say yes, Ask first or Say no, checked against your car's manufacturer schedule.</p>
+              <ol class="live__steps">
             <li><b>Tell it your car.</b> Pick your model and enter your odometer reading.</li>
             <li><b>Scan or type the quote.</b> Fix anything it misread before it compares.</li>
             <li><b>Get a verdict on every line.</b> Each one shows its reason and its source.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://pms-check.kowdstudio.workers.dev/" target="_blank" rel="noopener noreferrer">Join the waitlist<span class="sr"> (opens in a new tab)</span></a></div>
+            </div>
+          </details>
         </li>
-        <li class="slot" data-fade style="--tilt:-0.6deg">
+        <li class="slot slot--row" data-fade>
           <div class="live__head">
             <span class="slot__n mono">App 03</span>
             <span class="live__badge live__badge--design mono"><i aria-hidden="true"></i>Design · v2.0</span>
           </div>
-          <h3 class="live__name">B4H</h3>
-          <p class="live__tag">Find and request shifts from your phone.</p>
-          <p class="live__body">Version 2.0 of a healthcare staffing app: browse upcoming shifts, request one, and keep contracts, availability and credentials in one place.</p>
-          <ol class="live__steps">
+          <div class="row__main">
+            <h3 class="live__name">B4H</h3>
+            <p class="live__tag">Find and request shifts from your phone.</p>
+          </div>
+          <div class="live__cta"><a class="btn btn--ghost" href="https://drive.google.com/file/d/1qM8Ew6-po_pXks0M_zRUrLv-9im95xk4/view?usp=sharing" target="_blank" rel="noopener noreferrer">View the design (PDF)<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+          <details class="more">
+            <summary><span>How it works</span></summary>
+            <div class="more__body">
+              <p class="live__body">Version 2.0 of a healthcare staffing app: browse upcoming shifts, request one, and keep contracts, availability and credentials in one place.</p>
+              <ol class="live__steps">
             <li><b>Explore shifts.</b> Upcoming shifts by day, with the hours, the role and the date.</li>
             <li><b>Request a shift.</b> Details, location on the map and requirements on one screen.</li>
             <li><b>Stay ready.</b> Contracts, availability and credentials are one tap away.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://drive.google.com/file/d/1qM8Ew6-po_pXks0M_zRUrLv-9im95xk4/view?usp=sharing" target="_blank" rel="noopener noreferrer">View the design (PDF)<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+            </div>
+          </details>
         </li>
-              <li class="slot" data-fade style="--tilt:0.7deg">
+        <li class="slot slot--row" data-fade>
           <div class="live__head">
             <span class="slot__n mono">App 04</span>
             <span class="live__badge live__badge--design mono"><i aria-hidden="true"></i>Demo video</span>
           </div>
-          <h3 class="live__name">booknlive</h3>
-          <p class="live__tag">Find a place to stay, on a map.</p>
-          <p class="live__body">A stay-booking web app built in Angular. Search a city, compare places on a list and on a map, and filter by price.</p>
-          <ol class="live__steps">
+          <div class="row__main">
+            <h3 class="live__name">booknlive</h3>
+            <p class="live__tag">Find a place to stay, on a map.</p>
+          </div>
+          <div class="live__cta"><a class="btn btn--ghost" href="https://drive.google.com/file/d/1h6JzvQWq-tCXG0sgiRxRZDAgavonZjND/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+          <details class="more">
+            <summary><span>How it works</span></summary>
+            <div class="more__body">
+              <p class="live__body">A stay-booking web app built in Angular. Search a city, compare places on a list and on a map, and filter by price.</p>
+              <ol class="live__steps">
             <li><b>Search a city.</b> Pick a place, add dates and add guests.</li>
             <li><b>Compare on a list and a map.</b> Each stay shows its rooms and its price per night, pinned on the map.</li>
             <li><b>Move the map to search.</b> Tick the box and the results follow the map.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://drive.google.com/file/d/1h6JzvQWq-tCXG0sgiRxRZDAgavonZjND/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+            </div>
+          </details>
         </li>
-              <li class="slot" data-fade style="--tilt:-0.7deg">
+        <li class="slot slot--row" data-fade>
           <div class="live__head">
             <span class="slot__n mono">App 05</span>
             <span class="live__badge live__badge--design mono"><i aria-hidden="true"></i>Demo video</span>
           </div>
-          <h3 class="live__name">EazyLend</h3>
-          <p class="live__tag">Build a loan journey by dragging in steps.</p>
-          <p class="live__body">An Angular admin app for designing loan application flows. Name a flow, then drag its steps onto a canvas and save it.</p>
-          <ol class="live__steps">
+          <div class="row__main">
+            <h3 class="live__name">EazyLend</h3>
+            <p class="live__tag">Build a loan journey by dragging in steps.</p>
+          </div>
+          <div class="live__cta"><a class="btn btn--ghost" href="https://drive.google.com/file/d/1EhDIhkPwnMsTG3DCQzakdurID8CT0PCp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+          <details class="more">
+            <summary><span>How it works</span></summary>
+            <div class="more__body">
+              <p class="live__body">An Angular admin app for designing loan application flows. Name a flow, then drag its steps onto a canvas and save it.</p>
+              <ol class="live__steps">
             <li><b>Create a flow.</b> Give it a title, a group and a short description, such as Car Loans.</li>
             <li><b>Drag in the steps.</b> Identification, questions, credit data collection, risk and e-sign.</li>
             <li><b>Save it.</b> The flow is saved from the same screen.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://drive.google.com/file/d/1EhDIhkPwnMsTG3DCQzakdurID8CT0PCp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+            </div>
+          </details>
         </li>
-        <li class="slot" data-fade style="--tilt:0.6deg">
+        <li class="slot slot--row" data-fade>
           <div class="live__head">
             <span class="slot__n mono">App 06</span>
             <span class="live__badge live__badge--design mono"><i aria-hidden="true"></i>Demo video</span>
           </div>
-          <h3 class="live__name">Client Portal</h3>
-          <p class="live__tag">See every policy and what it is worth.</p>
-          <p class="live__body">A web portal for insurance policyholders in Hong Kong. Sign in to see your policies, your total savings value, and the cash and surrender value of each plan.</p>
-          <ol class="live__steps">
+          <div class="row__main">
+            <h3 class="live__name">Client Portal</h3>
+            <p class="live__tag">See every policy and what it is worth.</p>
+          </div>
+          <div class="live__cta"><a class="btn btn--ghost" href="https://drive.google.com/file/d/1KTMl1PVAfR6J0fYmptGgm6gEBN45DYe3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+          <details class="more">
+            <summary><span>How it works</span></summary>
+            <div class="more__body">
+              <p class="live__body">A web portal for insurance policyholders in Hong Kong. Sign in to see your policies, your total savings value, and the cash and surrender value of each plan.</p>
+              <ol class="live__steps">
             <li><b>Open your policies.</b> Details and coverages in one place, with policy documents beside them.</li>
             <li><b>See the total.</b> Total savings value up top, with the total surrender value beside it.</li>
             <li><b>Read each plan.</b> Every policy shows its cash value and surrender value, with a reference-only notice.</li>
           </ol>
-          <div class="live__cta"><a class="btn btn--primary" href="https://drive.google.com/file/d/1KTMl1PVAfR6J0fYmptGgm6gEBN45DYe3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch the demo<span class="sr"> (opens Google Drive in a new tab)</span></a></div>
+            </div>
+          </details>
         </li>
       </ul>
       <p class="apps__cta" data-fade>Want your app to be the next one on this stage? <a class="link" href="#contact">Tell me about it</a></p>
@@ -280,14 +345,16 @@
         <h3>Tell me about your app</h3>
         <p class="form__sub">A few lines is enough. I usually reply within a few hours.</p>
         <label for="f-name">Your name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Juan dela Cruz" required />
+        <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Juan dela Cruz" required />
         <label for="f-email">Your email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com" required />
         <label for="f-msg">What are you building?</label>
         <textarea id="f-msg" name="msg" rows="4" placeholder="A booking app for my hotel, iOS and Android, ready for launch in three months." required></textarea>
         <p class="form__err" id="formErr" role="alert" hidden></p>
         <button class="btn btn--primary" type="submit" id="formBtn">Send my idea</button>
         <p class="form__hint" id="formHint" aria-live="polite">This opens your email app with the message filled in. Prefer to write it yourself? <a href="mailto:benjo.freelancer@gmail.com">benjo.freelancer@gmail.com</a></p>
+        <button class="copy mono" id="copyEmail" type="button">Copy email address</button>
+        <span class="sr" id="copyStatus" role="status"></span>
       </form>
       </div>
       <footer class="foot">
