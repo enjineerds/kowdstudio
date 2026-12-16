@@ -238,6 +238,15 @@ const splits = $$('[data-split]').map((el) => ({ el, words: splitHeading(el, el.
 /* The header stays clear over the hero, then takes the section colour so nav text never runs over headings */
 ScrollTrigger.create({ start: 120, end: 'max', onToggle: (self) => top.classList.toggle('is-stuck', self.isActive) });
 
+/* The header name only appears once the big hero wordmark has scrolled up under the header, so the name is never on screen twice */
+ScrollTrigger.create({
+  trigger: '#wordmark',
+  start: () => `bottom top+=${top.offsetHeight}`,
+  end: 'max',
+  invalidateOnRefresh: true,
+  onToggle: (self) => top.classList.toggle('has-mark', self.isActive),
+});
+
 const rail = $('#railText');
 const navLinks = $$('[data-link]');
 $$('section[data-scene]').forEach((sec) => {

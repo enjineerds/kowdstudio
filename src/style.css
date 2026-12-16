@@ -109,7 +109,9 @@ section[data-theme] { background: var(--ground); color: var(--ink); position: re
   pointer-events: none;
 }
 .top > * { pointer-events: auto; }
-.top__mark { font: 900 20px var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
+.top__mark { font: 900 20px var(--font-display); letter-spacing: -0.02em; text-decoration: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+/* While the hero wordmark is in view the header name stays out (visibility also drops it from the tab order). No JS: it stays visible. */
+.js .top:not(.has-mark):not(.is-open) .top__mark { opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
 .top__nav { display: flex; align-items: center; gap: 28px; }
 .top__nav a:not(.btn) {
   font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;

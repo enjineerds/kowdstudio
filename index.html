@@ -31,6 +31,7 @@
   <script>
     (function () {
       var d = document.documentElement;
+      d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       /* Once per browser session: refreshes and return visits go straight to the page */
       try { if (sessionStorage.getItem('ks-intro')) return; } catch (e) { /* storage blocked: show it */ }
